@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#4361ee">
+<meta name="msapplication-TileColor" content="#4361ee">
+<meta name="msapplication-navbutton-color" content="#4361ee">
+    <title>Դպրոցական Ինտելեկտուալ Հարթակ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/webcamjs/1.0.26/webcam.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Mobile App Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%234361ee' width='180' height='180'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='120' fill='white'>🎓</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%234361ee' width='32' height='32'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='white'>🎓</text></svg>">
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body>
+    <div class="container">
+        <div id="authScreen">
+            <header>
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h1>Դպրոցական Ինտելեկտուալ Հարթակ</h1>
+                        <div class="subtitle">AI-աջակցությամբ ուսումնական հարթակ 1-9-րդ դասարանների համար</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" onclick="switchAuthTab('student')">
+                        <i class="fas fa-user-graduate"></i> Աշակերտ
+                    </div>
+                    <div class="auth-tab" onclick="switchAuthTab('teacher')">
+                        <i class="fas fa-chalkboard-teacher"></i> Ուսուցիչ
+                    </div>
+                </div>
+
+                <div id="studentAuth">
+                    <div class="form-group">
+                        <label for="studentGrade"><i class="fas fa-graduation-cap"></i> Դասարան</label>
+                        <select id="studentGrade">
+                            <option value="">Ընտրեք դասարանը</option>
+                            <option value="1">1-ին դասարան</option>
+                            <option value="2">2-րդ դասարան</option>
+                            <option value="3">3-րդ դասարան</option>
+                            <option value="4">4-րդ դասարան</option>
+                            <option value="5">5-րդ դասարան</option>
+                            <option value="6">6-րդ դասարան</option>
+                            <option value="7">7-րդ դասարան</option>
+                            <option value="8">8-րդ դասարան</option>
+                            <option value="9">9-րդ դասարան</option>
+                        </select>
+                    </div>
+
+                    <div class="buttons-container">
+                        <button class="btn btn-primary" onclick="startStudentRegistration()">
+                            <i class="fas fa-camera"></i> Սկսել գրանցումը
+                        </button>
+                        <button class="btn btn-success btn-faceid-login" onclick="startFaceIDLogin()">
+                            <i class="fas fa-fingerprint"></i> Մուտք
+                        </button>
+                    </div>
+                </div>
+
+                <div id="teacherAuth" class="teacher-auth-hidden">
+                    <div class="form-group">
+                        <label for="teacherEmail"><i class="fas fa-envelope"></i> Էլ. փոստ</label>
+                        <input type="email" id="teacherEmail" placeholder="ուսուցիչ@դպրոց.am">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teacherPassword"><i class="fas fa-lock"></i> Գաղտնաբառ</label>
+                        <input type="password" id="teacherPassword" placeholder="գաղտնաբառ">
+                    </div>
+
+                    <div class="buttons-container">
+                        <button class="btn btn-teacher" onclick="teacherLogin()">
+                            <i class="fas fa-sign-in-alt"></i> Մուտք գործել
+                        </button>
+                    </div>
+
+                    <div class="quick-login-buttons">
+                        <div class="subtitle subtitle-center">
+                            Արագ մուտք ուսուցիչների համար
+                        </div>
+
+                        <button class="quick-login-btn" onclick="quickLogin('aren.gasparyan4@tumo.org', 'Aren2012.')">
+                            <i class="fas fa-user-tie"></i> Արեն Գասպարյան (բոլոր դասարաններ)
+                        </button>
+
+                        <button class="quick-login-btn" onclick="quickLogin('teacher1@school.am', 'teacher123')">
+                            <i class="fas fa-chalkboard-teacher"></i> Ուսուցիչ 1 (5-9 դասարաններ)
+                        </button>
+
+                        <button class="quick-login-btn" onclick="quickLogin('teacher2@school.am', 'teacher456')">
+                            <i class="fas fa-chalkboard-teacher"></i> Ուսուցիչ 2 (1-4 դասարաններ)
+                        </button>
+
+                        <button class="quick-login-btn" onclick="quickLogin('admin@school.am', 'admin2024')">
+                            <i class="fas fa-user-shield"></i> Ադմինիստրատոր
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="cameraScreen" class="hidden">
+            <header>
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div>
+                        <h1>Աշակերտի Գրանցում</h1>
+                        <div class="subtitle">Ստեղծեք ձեր պրոֆիլը</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="webcam-container">
+                <div id="camera"></div>
+                <div class="webcam-buttons">
+                    <button class="btn btn-primary" onclick="capturePhoto()">
+                        <i class="fas fa-camera"></i> Լուսանկարել
+                    </button>
+                    <button class="btn btn-secondary" onclick="retakePhoto()">
+                        <i class="fas fa-redo"></i> Վերալուսանկարել
+                    </button>
+                </div>
+            </div>
+
+            <div id="photoPreview" class="hidden">
+                <div class="question-image">
+                    <img id="capturedPhoto" src="" alt="Captured Photo">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentFirstName"><i class="fas fa-user"></i> Անուն</label>
+                    <input type="text" id="studentFirstName" placeholder="Անուն">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentLastName"><i class="fas fa-user"></i> Ազգանուն</label>
+                    <input type="text" id="studentLastName" placeholder="Ազգանուն">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentPatronymic"><i class="fas fa-user"></i> Հայրանուն</label>
+                    <input type="text" id="studentPatronymic" placeholder="Հայրանուն">
+                </div>
+
+                <div class="buttons-container">
+                    <button class="btn btn-primary" onclick="saveStudentProfile()">
+                        <i class="fas fa-save"></i> Պահպանել պրոֆիլը
+                    </button>
+                    <button class="btn btn-secondary" onclick="showAuthScreen()">
+                        <i class="fas fa-arrow-left"></i> Հետ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="studentDashboard" class="hidden">
+            <header>
+                <div class="student-profile">
+                    <div class="student-avatar">
+                        <img id="studentAvatar" src="" alt="Student Avatar">
+                    </div>
+                    <div class="student-info">
+                        <h3 id="studentName"></h3>
+                        <div id="studentGrade"></div>
+                    </div>
+                </div>
+
+                <div class="ai-assistant">
+                    <div class="ai-header">
+                        <div class="ai-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 class="ai-assistant-h3">AI Օգնական</h3>
+                            <p class="ai-assistant-p">Ես կօգնեմ ձեզ սովորել</p>
+                        </div>
+                    </div>
+                    <div class="ai-message" id="aiMessage">
+                        Բարև <span id="aiStudentName"></span>! Ես ձեր AI օգնականն եմ։
+                    </div>
+                    <div class="ai-suggestions">
+                        <div class="ai-suggestion" onclick="askAI('Ինչպե՞ս լուծել մաթեմատիկական խնդիրը')">Ինչպե՞ս լուծել
+                            մաթեմատիկական խնդիրը</div>
+                        <div class="ai-suggestion" onclick="askAI('Ինչ է իմպուլսը')">Ինչ է իմպուլսը</div>
+                        <div class="ai-suggestion" onclick="askAI('Ինչ է HTML-ը')">Ինչ է HTML-ը</div>
+                        <div class="ai-suggestion" onclick="askAI('Ինչ է բլոգը')">Ինչ է բլոգը</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Որոնել հարցեր...">
+                    <button class="btn btn-primary" onclick="performSearch()">
+                        <i class="fas fa-search"></i> Որոնել
+                    </button>
+                </div>
+            </div>
+
+            <div class="subjects-grid" id="subjectsGrid"></div>
+
+            <div class="buttons-container">
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Դուրս գալ
+                </button>
+            </div>
+        </div>
+
+        <div id="questionScreen" class="hidden">
+            <div class="question-container">
+                <div class="question-header">
+                    <div class="question-subject" id="questionSubject"></div>
+                    <div class="question-counter" id="questionCounter"></div>
+                </div>
+
+                <div id="questionContainer"></div>
+
+                <div class="options-grid" id="optionsGrid"></div>
+
+                <div class="buttons-container">
+                    <button class="btn btn-primary" id="submitBtn" onclick="submitAnswer()" disabled>
+                        <i class="fas fa-check-circle"></i> Հաստատել պատասխանը
+                    </button>
+                    <button class="btn btn-success" onclick="openAIChat()">
+                        <i class="fas fa-robot"></i> AI Օգնական
+                    </button>
+                    <button class="btn btn-secondary" onclick="backToSubjects()">
+                        <i class="fas fa-arrow-left"></i> Վերադառնալ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="teacherDashboard" class="hidden">
+            <header>
+                <div class="logo">
+                    <div class="logo-icon logo-icon-teacher">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div>
+                        <h1>Ուսուցչի Վահանակ</h1>
+                        <div class="subtitle">Դասարանների կառավարում և վիճակագրություն</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="teacher-dashboard">
+                <div class="form-group">
+                    <label for="teacherClassSelect"><i class="fas fa-users"></i> Ընտրեք դասարանը</label>
+                    <select id="teacherClassSelect">
+                        <option value="">Ընտրեք դասարանը</option>
+                    </select>
+                </div>
+
+                <div class="class-stats" id="classStats"></div>
+
+                <div class="students-list">
+                    <h3 class="students-list-h3">
+                        <i class="fas fa-users"></i> Աշակերտների ցուցակ
+                    </h3>
+                    <div id="studentsList"></div>
+                </div>
+
+                <div class="bulk-actions-container">
+                    <h4 class="bulk-actions-h4">
+                        <i class="fas fa-tools"></i> Զանգվածային գործողություններ
+                    </h4>
+                    <div class="bulk-select-container">
+                        <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                        <label for="selectAll" class="bulk-select-label">Ընտրել բոլորը</label>
+                        <span id="selectedCount" class="selected-count">0 ընտրված</span>
+                    </div>
+                    <div class="bulk-buttons-container">
+                        <button onclick="bulkDeleteStudents()" class="btn btn-danger btn-danger-custom">
+                            <i class="fas fa-trash"></i> Ջնջել ընտրվածները
+                        </button>
+                        <button onclick="clearSelection()" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Մաքրել ընտրությունը
+                        </button>
+                    </div>
+                </div>
+
+                <div class="buttons-container buttons-container-teacher">
+                    <button class="btn btn-teacher" id="send-email-btn">
+                        <i class="fas fa-envelope"></i> Ուղարկել հաշվետվություններ
+                    </button>
+                    <button class="btn btn-secondary" onclick="teacherLogout()">
+                        <i class="fas fa-sign-out-alt"></i> Դուրս գալ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="searchModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeSearchModal()">&times;</span>
+            <h3 class="search-modal-h3">
+                <i class="fas fa-search"></i> Որոնման Արդյունքներ
+            </h3>
+            <div id="searchResultsContent"></div>
+        </div>
+    </div>
+
+    <div id="aiChatModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAIChatModal()">&times;</span>
+            <div class="ai-header">
+                <div class="ai-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h3 class="ai-chat-h3">AI Օգնական - Զրուցասենյակ</h3>
+                </div>
+            </div>
+
+            <div id="aiChatMessages" class="ai-chat-messages">
+                <div class="ai-message-container">
+                    <strong>AI:</strong> Բարև! Ինչպե՞ս կարող եմ օգնել:
+                </div>
+            </div>
+
+            <div class="ai-chat-input-container">
+                <input type="text" id="aiChatInput" placeholder="Տվեք ձեր հարցը... (Enter = ուղarkel)"
+                    class="ai-chat-input"
+                    onkeydown="if(event.key==='Enter') sendAIMessage()">
+                <button class="btn btn-primary" onclick="sendAIMessage()">
+                    <i class="fas fa-paper-plane"></i> Ուղարկել
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="faceIDModal" class="modal">
+        <div class="modal-content faceid-modal-content">
+            <span class="close-modal" onclick="closeFaceIDModal()">&times;</span>
+            <div class="ai-header">
+                <div class="ai-icon faceid-icon-bg">
+                    <i class="fas fa-fingerprint"></i>
+                </div>
+                <div>
+                    <h3 class="ai-chat-h3">FaceID Մուտք</h3>
+                    <p class="faceid-p">Սկանեք ձեր դեմքը՝ մուտք գործելու համար</p>
+                </div>
+            </div>
+
+            <div id="faceIDCameraContainer" class="faceid-camera-container">
+                <div id="faceIDCamera" class="faceid-camera"></div>
+                <div class="faceid-camera-buttons">
+                    <button class="btn btn-primary" onclick="captureFaceForLogin()">
+                        <i class="fas fa-camera"></i> Սկանել դեմքը
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeFaceIDModal()">
+                        <i class="fas fa-times"></i> Չեղարկել
+                    </button>
+                </div>
+            </div>
+
+            <div id="faceIDScanning" class="faceid-scanning">
+                <div class="faceid-scanning-icon">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+                <p class="faceid-scanning-text">Որոնում եմք ձեր դեմքը տվյալների բազայում...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="faceIDVerificationModal" class="modal">
+        <div class="modal-content verification-modal-content">
+            <div class="ai-header">
+                <div class="ai-icon faceid-icon-bg">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div>
+                    <h3 class="ai-chat-h3">Հաստտատում</h3>
+                    <p class="faceid-p">Գտնվել է համապատասխար</p>
+                </div>
+            </div>
+
+            <div class="verification-container">
+                <div class="verification-student-info">
+                    <img id="verificationStudentPhoto" src="" alt="Student Photo" class="verification-photo">
+                    <div>
+                        <h4 class="verification-name" id="verificationStudentName"></h4>
+                        <p class="verification-grade" id="verificationStudentGrade"></p>
+                    </div>
+                </div>
+                <p class="verification-welcome">
+                    Բարև նորի՞ն! <strong id="verificationWelcomeName"></strong>
+                </p>
+            </div>
+
+            <div class="buttons-container">
+                <button class="btn btn-success" onclick="confirmFaceIDLogin()">
+                    <i class="fas fa-check"></i> Այո, Սա եմ
+                </button>
+                <button class="btn btn-secondary" onclick="cancelFaceIDLogin()">
+                    <i class="fas fa-times"></i> Ոչ, Սխալ է
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificationContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

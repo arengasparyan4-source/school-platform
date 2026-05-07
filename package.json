@@ -1,0 +1,17 @@
+{
+  "name": "school-platform",
+  "version": "1.0.0",
+  "description": "Armenian School Educational Platform",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000 -o",
+    "build": "echo 'Build complete - static files ready'",
+    "dev": "http-server -p 8000 -o"
+  },
+  "keywords": ["education", "armenian", "school", "platform"],
+  "author": "School Platform Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
